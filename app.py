@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from analysis import load_data, clean_data, get_data_summary, calculate_air_quality_metrics
 from visualize import (plot_co_over_time, plot_temperature_vs_humidity, 
                       plot_pollutant_distribution, plot_correlation_heatmap,
-                      plot_nox_vs_sensor, create_summary_metrics_display)
+                      plot_nox_vs_sensor, create_summary_metrics_display, plot_multiple_pollutants)
 
 # Configure the page
 st.set_page_config(
@@ -143,6 +143,12 @@ def main():
     corr_plot = plot_correlation_heatmap(df)
     if corr_plot:
         st.pyplot(corr_plot)
+
+    # Plot multiple pollutants
+    st.subheader("Pollutant Trend Comparison")
+    multi_plot = plot_multiple_pollutants(df, ['CO(GT)', 'NO2(GT)'], 'CO(GT) vs NO2(GT) Over Time')
+    if multi_plot:
+        st.pyplot(multi_plot)
 
 if __name__ == "__main__":
     main()
